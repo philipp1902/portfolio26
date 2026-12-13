@@ -3153,8 +3153,10 @@ body:has(.portfolio-desktop) .custom-cursor {
   }
 
   .xmas-toggle {
-    bottom: calc(86px + env(safe-area-inset-bottom));
-    left: 12px;
+    top: calc(49px + env(safe-area-inset-top));
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   .xmas-mode .desktop-shortcut::before {
@@ -3171,33 +3173,34 @@ body:has(.portfolio-desktop) .custom-cursor {
   }
 
   .shortcut-grid {
-    inset: 0 12px 10px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px 4px;
-    align-content: center;
-    overflow-y: auto;
-    overflow-x: hidden;
-    overscroll-behavior: contain;
-    padding: 12px 0;
-    pointer-events: auto;
+    inset: 0 6px 6px;
+    display: block;
+    overflow: visible;
   }
 
   .desktop-shortcut {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    min-height: 94px;
+    position: absolute;
+    right: auto;
+    bottom: auto;
+    --shortcut-width: clamp(96px, 28vw, 108px);
+    width: var(--shortcut-width);
+    min-height: 0;
     gap: 4px;
     padding: 2px 3px;
     border-radius: 8px;
   }
 
-  .desktop-shortcut:nth-child(5n + 1) { top: -4px; left: -2px; }
-  .desktop-shortcut:nth-child(5n + 2) { top: 3px; left: 2px; }
-  .desktop-shortcut:nth-child(5n + 3) { top: -1px; }
-  .desktop-shortcut:nth-child(5n + 4) { top: 4px; left: 2px; }
-  .desktop-shortcut:nth-child(5n) { top: -3px; left: -2px; }
+  .shortcut-about { left: clamp(0px, 2%, calc(100% - var(--shortcut-width) - 4px)); top: 4%; }
+  .shortcut-projects { left: clamp(0px, 36%, calc(100% - var(--shortcut-width) - 4px)); top: 19%; }
+  .shortcut-resume { left: clamp(0px, 70%, calc(100% - var(--shortcut-width) - 4px)); top: 4%; }
+  .shortcut-contact { left: clamp(0px, 2%, calc(100% - var(--shortcut-width) - 4px)); top: 27%; }
+  .shortcut-bachelorarbeit { left: clamp(0px, 34%, calc(100% - var(--shortcut-width) - 4px)); top: 45%; }
+  .shortcut-photos { left: clamp(0px, 74%, calc(100% - var(--shortcut-width) - 4px)); top: 30%; }
+  .shortcut-mavi { left: clamp(0px, 68%, calc(100% - var(--shortcut-width) - 4px)); top: 54%; }
+  .shortcut-konradai { left: clamp(0px, 34%, calc(100% - var(--shortcut-width) - 4px)); top: 72%; }
+  .shortcut-aeb { left: clamp(0px, 0%, calc(100% - var(--shortcut-width) - 4px)); top: 52%; }
+  .shortcut-tms { left: clamp(0px, 0%, calc(100% - var(--shortcut-width) - 4px)); top: 78%; }
+  .shortcut-seoul-experimentation-dump { left: clamp(0px, 72%, calc(100% - var(--shortcut-width) - 4px)); top: 80%; }
 
   .shortcut-icon {
     width: 56px;
@@ -3206,13 +3209,13 @@ body:has(.portfolio-desktop) .custom-cursor {
   }
 
   .shortcut-label {
-    max-width: 100%;
-    font-size: 12px;
-    line-height: 1.2;
+    max-width: 108px;
+    font-size: 11px;
+    line-height: 1.15;
   }
 
   .shortcut-bachelorarbeit .shortcut-label {
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .shortcut-seoul-experimentation-dump .shortcut-label {
@@ -3609,8 +3612,31 @@ body:has(.portfolio-desktop) .custom-cursor {
 }
 
 @media (max-width: 760px) and (max-height: 600px) {
-  .shortcut-grid {
-    align-content: start;
+  .desktop-shortcut {
+    --shortcut-width: 96px;
+  }
+
+  .shortcut-about { top: 0; }
+  .shortcut-contact { top: 25%; }
+  .shortcut-aeb { top: 50%; }
+  .shortcut-tms { top: clamp(0px, 75%, calc(100% - 100px)); }
+  .shortcut-projects { top: 12%; }
+  .shortcut-bachelorarbeit { top: 42%; }
+  .shortcut-konradai { top: 70%; }
+  .shortcut-resume { top: 1%; }
+  .shortcut-photos { top: 26%; }
+  .shortcut-mavi { top: 52%; }
+  .shortcut-seoul-experimentation-dump { top: clamp(0px, 74%, calc(100% - 100px)); }
+
+  .shortcut-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .shortcut-label,
+  .shortcut-bachelorarbeit .shortcut-label,
+  .shortcut-seoul-experimentation-dump .shortcut-label {
+    font-size: 10px;
   }
 }
 
