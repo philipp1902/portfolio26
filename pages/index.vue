@@ -1,5 +1,5 @@
 <template>
-  <main class="portfolio-desktop" @pointermove="movePointer" @keydown.esc.window="closeImage">
+  <main class="portfolio-desktop" :class="{ 'xmas-mode': xmasMode }" @pointermove="movePointer" @keydown.esc.window="closeImage">
     <div v-if="showIntro" class="intro-overlay" aria-label="Philipp Maginot portfolio introduction">
       <div class="intro-copy">
         <span class="eyebrow">PORTFOLIO</span>
@@ -301,6 +301,15 @@
                 <strong>High School Diploma</strong>
                 <span>Alfred-Amann-Gymnasium</span>
               </div>
+              <h3 class="resume-subheading">Volunteer work</h3>
+              <div class="resume-entry">
+                <strong>University Sports Team Leadership</strong>
+                <p>Organized sporting events, managed tasks, and coordinated the team.</p>
+              </div>
+              <div class="resume-entry">
+                <strong>Event Team Member</strong>
+                <p>Planned and hosted events and supported first-year students.</p>
+              </div>
             </section>
             <section>
               <h3>Experience</h3>
@@ -451,6 +460,36 @@
       </article>
     </TransitionGroup>
 
+    <template v-if="xmasMode">
+      <div class="xmas-garland" aria-hidden="true">
+        <svg viewBox="0 0 1200 48" preserveAspectRatio="none">
+          <path class="garland-wire" d="M0 5 C180 8 210 38 400 35 S620 4 800 10 S1020 42 1200 28" />
+          <path class="garland-branch" d="M90 10l-18 17m18-17L76 5m110 20-20 16m20-16-2-10m128 15-20 17m20-17-1-11m125 11-20 18m20-18-1-10m134-12-20 17m20-17-1-10m132 6-20 17m20-17-1-9m128 25-20 17m20-17-1-10m128 16-20 17m20-17-1-10m128 3-20 17m20-17-1-10" />
+        </svg>
+        <span
+          v-for="light in xmasLights"
+          :key="light.index"
+          class="xmas-light"
+          :class="`xmas-light-${light.index % 5}`"
+          :style="{ left: `${light.position}%`, top: `${light.offset}px`, '--light-delay': `${light.index * -0.23}s` }"
+        ></span>
+      </div>
+      <div class="xmas-snowfall" aria-hidden="true"></div>
+      <div class="xmas-ground-snow" aria-hidden="true"></div>
+    </template>
+
+    <button
+      v-if="xmasToggleVisible"
+      class="xmas-toggle"
+      type="button"
+      role="switch"
+      :aria-checked="xmasMode"
+      @click="xmasMode = !xmasMode"
+    >
+      <span class="xmas-toggle-track" aria-hidden="true"><span></span></span>
+      <span>X-mas mode</span>
+    </button>
+
     <Transition name="image-window">
       <div v-if="activeImage" class="image-viewer-overlay" @click.self="closeImage">
         <article class="image-viewer-window" role="dialog" aria-modal="true" :aria-label="activeImage.alt">
@@ -490,7 +529,7 @@
       <button type="button" @click="openWindow('legal')">Legal</button>
     </div>
 
-    <span class="cursor-dot" aria-hidden="true"></span>
+    <span class="cursor-dot" :class="{ 'xmas-cursor': xmasMode }" aria-hidden="true"></span>
   </main>
 </template>
 
@@ -883,11 +922,19 @@ const windowTitles: Record<WindowKey, string> = {
   legal: 'Legal / impressum.txt',
 }
 
+const xmasLights = Array.from({ length: 21 }, (_, index) => ({
+  index,
+  position: 2 + index * 4.8,
+  offset: [0, 5, 11, 6, 2, 9, 4][index % 7],
+}))
+
 const openWindows = ref<WindowKey[]>([])
 const selectedProject = ref<PortfolioProject>(projects[0])
 const formattedTime = ref('')
 const activeImage = ref<{ src: string; alt: string } | null>(null)
 const maximizedWindows = ref<WindowKey[]>([])
+const xmasToggleVisible = ref(false)
+const xmasMode = ref(false)
 const projectDetailRef = ref<HTMLElement[]>([])
 const windowPositions = reactive<Partial<Record<WindowKey, { left: number; top: number }>>>({})
 const draggingWindow = ref<{ key: WindowKey; offsetX: number; offsetY: number } | null>(null)
@@ -896,6 +943,7 @@ const scrollStates = new WeakMap<HTMLElement, { scrollTop: number; timeout: Retu
 
 let clockTimer: ReturnType<typeof setInterval> | undefined
 let introTimer: ReturnType<typeof setTimeout> | undefined
+let xmasVisibilityTimer: ReturnType<typeof setInterval> | undefined
 let pointerFrame: number | undefined
 let pointerPosition: { element: HTMLElement; x: number; y: number } | undefined
 
@@ -934,6 +982,13 @@ function updateClock() {
     hour: '2-digit',
     minute: '2-digit',
   }).format(new Date())
+}
+
+function updateXmasToggleVisibility() {
+  const date = new Date()
+  const month = date.getMonth()
+  xmasToggleVisible.value = month === 10 || month === 11 || (month === 0 && date.getDate() <= 10)
+  if (!xmasToggleVisible.value) xmasMode.value = false
 }
 
 function movePointer(event: PointerEvent) {
@@ -1082,6 +1137,8 @@ function closeWindow(key: WindowKey) {
 onMounted(() => {
   updateClock()
   clockTimer = setInterval(updateClock, 30_000)
+  updateXmasToggleVisibility()
+  xmasVisibilityTimer = setInterval(updateXmasToggleVisibility, 60_000)
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     showIntro.value = false
@@ -1095,6 +1152,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   if (clockTimer) clearInterval(clockTimer)
   if (introTimer) clearTimeout(introTimer)
+  if (xmasVisibilityTimer) clearInterval(xmasVisibilityTimer)
   if (pointerFrame !== undefined) cancelAnimationFrame(pointerFrame)
 })
 </script>
@@ -1207,6 +1265,260 @@ onBeforeUnmount(() => {
   border-radius: 50%;
   pointer-events: none;
   transform: translate3d(var(--cursor-screen-x, -20px), var(--cursor-screen-y, -20px), 0) translate(-50%, -50%);
+}
+
+.xmas-garland {
+  position: absolute;
+  z-index: 5;
+  top: 48px;
+  right: 0;
+  left: 0;
+  height: 42px;
+  pointer-events: none;
+}
+
+.xmas-garland svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.garland-wire,
+.garland-branch {
+  fill: none;
+  stroke: #315a43;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.garland-wire {
+  stroke-width: 3;
+}
+
+.garland-branch {
+  stroke-width: 2;
+  opacity: 0.9;
+}
+
+.xmas-light {
+  position: absolute;
+  width: 8px;
+  height: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50% 50% 45% 45%;
+  box-shadow: 0 0 9px currentColor;
+  animation: xmas-glow 2.4s ease-in-out infinite alternate;
+  animation-delay: var(--light-delay);
+}
+
+.xmas-light-0 { color: #f0c66c; background: #f0c66c; }
+.xmas-light-1 { color: #d97868; background: #d97868; }
+.xmas-light-2 { color: #dce8c8; background: #dce8c8; }
+.xmas-light-3 { color: #83b9aa; background: #83b9aa; }
+.xmas-light-4 { color: #e7a46d; background: #e7a46d; }
+
+.xmas-snowfall {
+  position: fixed;
+  z-index: 6;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xmas-snowfall::before,
+.xmas-snowfall::after {
+  position: absolute;
+  inset: -100% 0 0;
+  content: '';
+  background-repeat: repeat;
+  animation: xmas-snowfall 28s linear infinite;
+}
+
+.xmas-snowfall::before {
+  opacity: 0.46;
+  background-image:
+    radial-gradient(2px 2px at 24px 36px, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
+    radial-gradient(2px 2px at 112px 86px, rgba(255, 255, 255, 0.68) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 68px 148px, rgba(255, 255, 255, 0.82) 50%, transparent 100%);
+  background-size: 180px 190px;
+}
+
+.xmas-snowfall::after {
+  opacity: 0.28;
+  background-image:
+    radial-gradient(3px 3px at 42px 57px, rgba(255, 255, 255, 0.84) 50%, transparent 100%),
+    radial-gradient(2px 2px at 154px 126px, rgba(255, 255, 255, 0.72) 50%, transparent 100%);
+  background-size: 250px 270px;
+  animation-duration: 42s;
+  animation-delay: -13s;
+}
+
+.xmas-ground-snow {
+  position: fixed;
+  z-index: 7;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 28px;
+  pointer-events: none;
+  background:
+    radial-gradient(90px 16px at 8% 2px, rgba(255, 255, 255, 0.96) 0 65%, transparent 70%),
+    radial-gradient(130px 19px at 34% 4px, rgba(255, 255, 255, 0.9) 0 65%, transparent 70%),
+    radial-gradient(110px 16px at 68% 1px, rgba(255, 255, 255, 0.94) 0 65%, transparent 70%),
+    radial-gradient(150px 20px at 94% 5px, rgba(255, 255, 255, 0.9) 0 65%, transparent 70%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.98));
+  box-shadow: 0 -3px 12px rgba(255, 255, 255, 0.24);
+}
+
+.xmas-toggle {
+  position: absolute;
+  z-index: 9;
+  bottom: 22px;
+  left: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  color: #46534b;
+  background: rgba(250, 251, 249, 0.86);
+  border: 1px solid rgba(77, 89, 84, 0.16);
+  border-radius: 999px;
+  box-shadow: 0 5px 18px rgba(38, 48, 42, 0.12);
+  backdrop-filter: blur(12px);
+  font-size: 12px !important;
+  cursor: pointer !important;
+}
+
+.xmas-toggle-track {
+  width: 29px;
+  height: 17px;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  background: #d7dad6;
+  border-radius: 999px;
+  transition: background 180ms ease;
+}
+
+.xmas-toggle-track > span {
+  width: 13px;
+  height: 13px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 180ms ease;
+}
+
+.xmas-toggle[aria-checked='true'] .xmas-toggle-track {
+  background: #557860;
+}
+
+.xmas-toggle[aria-checked='true'] .xmas-toggle-track > span {
+  transform: translateX(12px);
+}
+
+.xmas-toggle:focus-visible {
+  outline: 2px solid #557860;
+  outline-offset: 3px;
+}
+
+.xmas-mode .desktop-footer {
+  z-index: 8;
+}
+
+.xmas-mode .cursor-dot {
+  width: 21px;
+  height: 25px;
+  background: linear-gradient(135deg, #d86f5b 4%, #ad3e38 58%, #842f34 100%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 48% 48% 50% 50%;
+  box-shadow: 0 2px 6px rgba(62, 33, 30, 0.3), inset 3px 2px 4px rgba(255, 255, 255, 0.38);
+}
+
+.xmas-mode .cursor-dot::before {
+  position: absolute;
+  top: -4px;
+  left: 6px;
+  width: 8px;
+  height: 5px;
+  content: '';
+  background: #d3b970;
+  border: 1px solid rgba(117, 93, 46, 0.6);
+  border-radius: 2px 2px 0 0;
+}
+
+.xmas-mode .cursor-dot::after {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 4px;
+  height: 8px;
+  content: '';
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  transform: rotate(25deg);
+}
+
+.xmas-mode .desktop-footer::before {
+  position: absolute;
+  top: -5px;
+  right: 12px;
+  left: 12px;
+  height: 10px;
+  content: '';
+  background:
+    radial-gradient(18px 8px at 8% 4px, #fff 60%, transparent 66%),
+    radial-gradient(24px 9px at 28% 2px, #fff 60%, transparent 66%),
+    radial-gradient(20px 8px at 50% 4px, #fff 60%, transparent 66%),
+    radial-gradient(25px 9px at 74% 2px, #fff 60%, transparent 66%),
+    radial-gradient(20px 8px at 94% 4px, #fff 60%, transparent 66%);
+  pointer-events: none;
+}
+
+.xmas-mode .window-titlebar::after {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 7px;
+  content: '';
+  background:
+    radial-gradient(24px 7px at 8% 0, rgba(255, 255, 255, 0.98) 60%, transparent 66%),
+    radial-gradient(34px 8px at 32% 1px, rgba(255, 255, 255, 0.96) 60%, transparent 66%),
+    radial-gradient(30px 7px at 60% 0, rgba(255, 255, 255, 0.98) 60%, transparent 66%),
+    radial-gradient(36px 8px at 88% 1px, rgba(255, 255, 255, 0.96) 60%, transparent 66%);
+  pointer-events: none;
+}
+
+.xmas-mode .window-controls,
+.xmas-mode .window-title {
+  z-index: 2;
+}
+
+.xmas-mode .app-window::after {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 10px;
+  content: '';
+  background:
+    radial-gradient(32px 9px at 10% 3px, rgba(255, 255, 255, 0.96) 58%, transparent 66%),
+    radial-gradient(52px 10px at 39% 2px, rgba(255, 255, 255, 0.92) 58%, transparent 66%),
+    radial-gradient(44px 9px at 69% 3px, rgba(255, 255, 255, 0.96) 58%, transparent 66%),
+    radial-gradient(58px 10px at 94% 2px, rgba(255, 255, 255, 0.92) 58%, transparent 66%);
+  pointer-events: none;
+}
+
+@keyframes xmas-snowfall {
+  to { transform: translate3d(22px, 50%, 0); }
+}
+
+@keyframes xmas-glow {
+  from { opacity: 0.72; }
+  to { opacity: 1; }
 }
 
 .system-bar {
@@ -2259,6 +2571,10 @@ onBeforeUnmount(() => {
   text-transform: uppercase;
 }
 
+.resume-columns .resume-subheading {
+  margin-top: 21px;
+}
+
 .resume-entry {
   display: flex;
   flex-direction: column;
@@ -2845,6 +3161,21 @@ body:has(.portfolio-desktop) .custom-cursor {
     display: none;
   }
 
+  .xmas-garland {
+    top: 43px;
+    height: 36px;
+  }
+
+  .xmas-light {
+    width: 7px;
+    height: 9px;
+  }
+
+  .xmas-toggle {
+    bottom: calc(86px + env(safe-area-inset-bottom));
+    left: 12px;
+  }
+
   .desktop-area {
     inset: 43px 0 110px;
   }
@@ -3305,6 +3636,15 @@ body:has(.portfolio-desktop) .custom-cursor {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .xmas-snowfall::before,
+  .xmas-snowfall::after {
+    animation: none;
+  }
+
+  .xmas-light {
+    animation: none;
   }
 }
 </style>
