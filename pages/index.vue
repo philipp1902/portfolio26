@@ -83,7 +83,7 @@
               <span><small>WORKING FOR</small>Mercedes-Benz AG</span>
             </div>
             <button class="text-link about-projects-link" type="button" @click="openWindow('resume')">
-              Explore my resume <span aria-hidden="true">↗</span>
+              Explore my resume <span aria-hidden="true">↗︎</span>
             </button>
           </div>
         </div>
@@ -102,7 +102,7 @@
             >
               <span class="project-nav-dot" :style="{ background: project.color }"></span>
               <span>{{ project.title }}</span>
-              <span class="nav-arrow" aria-hidden="true">↗</span>
+              <span class="nav-arrow" aria-hidden="true">↗︎</span>
             </button>
             <button
               type="button"
@@ -116,7 +116,7 @@
                 <path d="M5.5 19h37" />
               </svg>
               <span>Coming soon</span>
-              <span class="nav-arrow" aria-hidden="true">↗</span>
+              <span class="nav-arrow" aria-hidden="true">↗︎</span>
             </button>
             <span class="sidebar-footnote">{{ projects.length }} PROJECTS / 1 FOLDER</span>
           </aside>
@@ -132,7 +132,7 @@
                 @click="selectedProject.slug === comingSoonProject.slug ? selectProject(projects[0]) : scrollProjectToGallery()"
               >
                 {{ selectedProject.slug === comingSoonProject.slug ? 'Back to work' : selectedProject.resources?.length ? 'View experiments' : 'Jump to gallery' }}
-                <span aria-hidden="true">{{ selectedProject.slug === comingSoonProject.slug ? '↗' : '↓' }}</span>
+                <span aria-hidden="true">{{ selectedProject.slug === comingSoonProject.slug ? '↗︎' : '↓︎' }}</span>
               </button>
             </div>
             <template v-if="selectedProject.slug === comingSoonProject.slug">
@@ -184,7 +184,7 @@
                     <h3>{{ resource.title }}</h3>
                     <p class="experiment-link-description">{{ resource.description }}</p>
                   </div>
-                  <span class="experiment-link-action">Open flipbook ↗</span>
+                  <span class="experiment-link-action">Open flipbook ↗︎</span>
                 </a>
               </div>
             </template>
@@ -260,7 +260,7 @@
               </section>
               <div class="project-foot">
                 <span>End of case study</span>
-                <button type="button" @click="scrollProjectToTop">Back to top ↑</button>
+                <button type="button" @click="scrollProjectToTop">Back to top ↑︎</button>
               </div>
             </template>
           </div>
@@ -379,10 +379,10 @@
             <h2>Let’s make<br /><span>it happen.</span></h2>
             <p>For questions, collaborations or just to say hello.</p>
             <a class="contact-email" href="mailto:philipp.maginot@outlook.de">
-              philipp.maginot@outlook.de <span aria-hidden="true">↗</span>
+              philipp.maginot@outlook.de <span aria-hidden="true">↗︎</span>
             </a>
             <a class="linkedin-link" href="https://www.linkedin.com/in/philippmaginot/" target="_blank" rel="noopener noreferrer">
-              LinkedIn <span aria-hidden="true">↗</span>
+              LinkedIn <span aria-hidden="true">↗︎</span>
             </a>
           </div>
         </div>
@@ -402,7 +402,7 @@
             My thesis explores an in-car companion that interprets a driver’s emotional state from multiple signals and adapts its response. I’m prototyping the underlying logic and learning model in a custom tool and vehicle app.
           </p>
           <button class="text-link bachelor-folder-link" type="button" @click="openComingSoonFolder">
-            Open coming soon folder <span aria-hidden="true">↗</span>
+            Open coming soon folder <span aria-hidden="true">↗︎</span>
           </button>
         </div>
 
@@ -1794,12 +1794,14 @@ onBeforeUnmount(() => {
 }
 
 .experiment-links {
+  min-width: 0;
   display: grid;
   margin-top: 22px;
   border-top: 1px solid #e5e5e0;
 }
 
 .experiment-link {
+  min-width: 0;
   min-height: 88px;
   display: flex;
   align-items: center;
@@ -1808,6 +1810,10 @@ onBeforeUnmount(() => {
   padding: 18px 2px;
   border-bottom: 1px solid #e5e5e0;
   transition: padding 200ms var(--ease-ui), background 200ms var(--ease-ui);
+}
+
+.experiment-link > div {
+  min-width: 0;
 }
 
 .experiment-link:hover {
@@ -2930,6 +2936,52 @@ body:has(.portfolio-desktop) .custom-cursor {
     max-height: none;
   }
 
+  .window-resume,
+  .window-photos {
+    max-height: calc(100svh - 150px);
+  }
+
+  .window-title {
+    max-width: calc(100% - 144px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .window-controls {
+    left: 8px;
+    gap: 0;
+  }
+
+  .window-controls button {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    background: transparent !important;
+    border-radius: 50%;
+    touch-action: manipulation;
+  }
+
+  .window-controls button::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    background: #25272a;
+    border-radius: 50%;
+    content: '';
+    transform: translate(-50%, -50%);
+  }
+
+  .window-controls button:nth-child(2)::before {
+    width: 10px;
+    height: 10px;
+    background: #9c9d9c;
+    border-radius: 2px;
+  }
+
   .image-viewer-overlay {
     padding: 14px;
   }
@@ -3054,6 +3106,7 @@ body:has(.portfolio-desktop) .custom-cursor {
   }
 
   .project-heading {
+    flex-direction: column;
     align-items: flex-start;
     margin-bottom: 14px;
   }
@@ -3068,6 +3121,8 @@ body:has(.portfolio-desktop) .custom-cursor {
   }
 
   .experiment-link {
+    flex-direction: column;
+    align-items: flex-start;
     min-height: 76px;
     gap: 10px;
     padding: 14px 0;
@@ -3078,6 +3133,7 @@ body:has(.portfolio-desktop) .custom-cursor {
   }
 
   .experiment-link-action {
+    align-self: flex-end;
     font-size: calc(9px + 1pt);
   }
 
