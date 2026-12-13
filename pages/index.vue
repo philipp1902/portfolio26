@@ -1269,7 +1269,7 @@ onBeforeUnmount(() => {
 
 .xmas-garland {
   position: absolute;
-  z-index: 5;
+  z-index: 2;
   top: 48px;
   right: 0;
   left: 0;
