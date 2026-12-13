@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
   workspaceDir: fileURLToPath(new URL('.', import.meta.url)),
+  modules: ['@vercel/analytics'],
   devtools: { enabled: false },
   css: ['~/assets/css/main.css'],
   compatibilityDate: '2024-11-01',

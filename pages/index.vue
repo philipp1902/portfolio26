@@ -846,6 +846,9 @@ Der Autor ist bestrebt, in allen Publikationen die Urheberrechte der verwendeten
 ### 4. Datenschutz
 Sofern innerhalb des Internetangebotes die Möglichkeit zur Eingabe persönlicher oder geschäftlicher Daten (Emailadressen, Namen, Anschriften) besteht, so erfolgt die Preisgabe dieser Daten seitens des Nutzers auf ausdrücklich freiwilliger Basis. Die Inanspruchnahme und Bezahlung aller angebotenen Dienste ist – soweit technisch möglich und zumutbar – auch ohne Angabe solcher Daten bzw. unter Angabe anonymisierter Daten oder eines Pseudonyms gestattet. Die Nutzung der im Rahmen des Impressums oder vergleichbarer Angaben veröffentlichten Kontaktdaten wie Postanschriften, Telefon- und Faxnummern sowie Emailadressen durch Dritte zur Übersendung von nicht ausdrücklich angeforderten Informationen ist nicht gestattet. Rechtliche Schritte gegen die Versender von sogenannten Spam-Mails bei Verstössen gegen dieses Verbot sind ausdrücklich vorbehalten.
 
+### Vercel Web Analytics
+Diese Website nutzt Vercel Web Analytics, einen Dienst der Vercel Inc., zur statistischen Auswertung von Seitenaufrufen. Laut Vercel werden dafür keine Cookies verwendet; verarbeitet werden aggregierte Nutzungsdaten wie aufgerufene Seiten, Zeitpunkt, Referrer sowie technische Angaben zu Browser und Gerät. Eine kurzlebige, gehashte Kennung wird laut Vercel nach 24 Stunden verworfen. Weitere Informationen: https://vercel.com/docs/analytics/privacy-policy
+
 ### 5. Rechtswirksamkeit dieses Haftungsausschlusses
 Dieser Haftungsausschluss ist als Teil des Internetangebotes zu betrachten, von dem aus auf diese Seite verwiesen wurde. Sofern Teile oder einzelne Formulierungen der geltenden Rechtslage nicht, nicht mehr oder nicht vollständig entsprechen sollten, bleiben die übrigen Teile des Dokumentes in ihrem Inhalt und ihrer Gültigkeit davon unberührt.
 
