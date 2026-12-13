@@ -2914,7 +2914,7 @@ body:has(.portfolio-desktop) .custom-cursor {
     bottom: 6px;
     left: 7px;
     width: calc(100% - 14px);
-    max-height: calc(100svh - 126px);
+    max-height: calc(100svh - 160px);
     border-radius: 14px;
   }
 
@@ -2923,7 +2923,7 @@ body:has(.portfolio-desktop) .custom-cursor {
     bottom: 6px;
     left: 7px;
     width: calc(100% - 14px);
-    max-height: calc(100svh - 126px);
+    max-height: calc(100svh - 160px);
     border-radius: 14px;
   }
 
@@ -2934,11 +2934,6 @@ body:has(.portfolio-desktop) .custom-cursor {
     left: 10px !important;
     width: auto !important;
     max-height: none;
-  }
-
-  .window-resume,
-  .window-photos {
-    max-height: calc(100svh - 150px);
   }
 
   .window-title {
