@@ -1,5 +1,10 @@
 <template>
-  <main class="portfolio-desktop" :class="{ 'xmas-mode': xmasMode }" @pointermove="movePointer" @keydown.esc.window="closeImage">
+  <main
+    class="portfolio-desktop"
+    :class="{ 'xmas-mode': xmasMode, 'has-open-window': openWindows.length > 0 || !!activeImage }"
+    @pointermove="movePointer"
+    @keydown.esc.window="closeImage"
+  >
     <div v-if="showIntro" class="intro-overlay" aria-label="Philipp Maginot portfolio introduction">
       <div class="intro-copy">
         <span class="eyebrow">PORTFOLIO</span>
@@ -1339,7 +1344,7 @@ onBeforeUnmount(() => {
 
 .xmas-toggle {
   position: absolute;
-  z-index: 9;
+  z-index: 2;
   bottom: 22px;
   left: 22px;
   display: inline-flex;
@@ -1397,6 +1402,11 @@ onBeforeUnmount(() => {
 
 .xmas-mode .desktop-footer {
   z-index: 8;
+}
+
+.xmas-mode.has-open-window .xmas-ground-snow,
+.xmas-mode.has-open-window .desktop-footer::before {
+  display: none;
 }
 
 .xmas-mode .dock-launcher {
