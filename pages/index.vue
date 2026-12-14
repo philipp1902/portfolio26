@@ -3195,7 +3195,8 @@ body:has(.portfolio-desktop) .custom-cursor {
   }
 
   .xmas-mode .desktop-shortcut::before {
-    width: 60px;
+    top: 0;
+    width: clamp(60px, 17vw, 68px);
     height: 16px;
   }
 
@@ -3209,52 +3210,53 @@ body:has(.portfolio-desktop) .custom-cursor {
 
   .shortcut-grid {
     inset: 0 6px 6px;
-    display: block;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, max-content);
+    align-content: start;
+    align-items: start;
+    justify-items: center;
+    gap: 8px 2px;
+    padding-top: 32px;
     overflow: visible;
   }
 
-  .desktop-shortcut {
-    position: absolute;
+  .shortcut-grid .desktop-shortcut {
+    position: relative;
+    inset: auto;
     right: auto;
     bottom: auto;
-    --shortcut-width: clamp(96px, 28vw, 108px);
-    width: var(--shortcut-width);
+    display: grid;
+    grid-template-rows: clamp(60px, 17vw, 68px) 43px;
+    align-content: start;
+    justify-items: center;
+    width: 100%;
     min-height: 0;
-    gap: 4px;
-    padding: 2px 3px;
-    border-radius: 8px;
+    height: auto;
+    gap: 2px;
+    padding: 5px 2px;
+    border-radius: 10px;
   }
-
-  .shortcut-about { left: clamp(0px, 2%, calc(100% - var(--shortcut-width) - 4px)); top: 4%; }
-  .shortcut-projects { left: clamp(0px, 36%, calc(100% - var(--shortcut-width) - 4px)); top: 19%; }
-  .shortcut-resume { left: clamp(0px, 70%, calc(100% - var(--shortcut-width) - 4px)); top: 4%; }
-  .shortcut-contact { left: clamp(0px, 2%, calc(100% - var(--shortcut-width) - 4px)); top: 27%; }
-  .shortcut-bachelorarbeit { left: clamp(0px, 34%, calc(100% - var(--shortcut-width) - 4px)); top: 45%; }
-  .shortcut-photos { left: clamp(0px, 74%, calc(100% - var(--shortcut-width) - 4px)); top: 30%; }
-  .shortcut-mavi { left: clamp(0px, 68%, calc(100% - var(--shortcut-width) - 4px)); top: 54%; }
-  .shortcut-konradai { left: clamp(0px, 34%, calc(100% - var(--shortcut-width) - 4px)); top: 72%; }
-  .shortcut-aeb { left: clamp(0px, 0%, calc(100% - var(--shortcut-width) - 4px)); top: 52%; }
-  .shortcut-tms { left: clamp(0px, 0%, calc(100% - var(--shortcut-width) - 4px)); top: 78%; }
-  .shortcut-mercedes-internship { left: clamp(0px, 72%, calc(100% - var(--shortcut-width) - 4px)); top: 80%; }
 
   .shortcut-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 13px;
+    width: clamp(60px, 17vw, 68px);
+    height: clamp(60px, 17vw, 68px);
+    border-radius: 15px;
   }
 
-  .shortcut-label {
-    max-width: 108px;
-    font-size: 11px;
-    line-height: 1.15;
-  }
-
-  .shortcut-bachelorarbeit .shortcut-label {
-    font-size: 11px;
-  }
-
-  .shortcut-mercedes-internship .shortcut-label {
-    font-size: 11px;
+  .shortcut-grid .desktop-shortcut .shortcut-label {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    height: 43px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    overflow-wrap: normal;
+    font-size: 12px;
+    line-height: 1.2;
   }
 
   .portfolio-desktop:has(.app-window) .legal-credit {
@@ -3645,34 +3647,52 @@ body:has(.portfolio-desktop) .custom-cursor {
     flex-direction: column;
     gap: 8px;
   }
+
+  .shortcut-grid .desktop-shortcut {
+    grid-template-rows: 54px 48px;
+  }
+
+  .shortcut-grid .desktop-shortcut .shortcut-label {
+    height: 48px;
+    font-size: 10px;
+    -webkit-line-clamp: 4;
+  }
+
+  .shortcut-icon {
+    width: 54px;
+    height: 54px;
+  }
+
+  .xmas-mode .desktop-shortcut::before {
+    width: 54px;
+  }
 }
 
 @media (max-width: 760px) and (max-height: 600px) {
-  .desktop-shortcut {
-    --shortcut-width: 96px;
+  .shortcut-grid {
+    gap: 10px 2px;
+    padding-top: 24px;
   }
 
-  .shortcut-about { top: 0; }
-  .shortcut-contact { top: 25%; }
-  .shortcut-aeb { top: 50%; }
-  .shortcut-tms { top: clamp(0px, 75%, calc(100% - 100px)); }
-  .shortcut-projects { top: 12%; }
-  .shortcut-bachelorarbeit { top: 42%; }
-  .shortcut-konradai { top: 70%; }
-  .shortcut-resume { top: 1%; }
-  .shortcut-photos { top: 26%; }
-  .shortcut-mavi { top: 52%; }
-  .shortcut-mercedes-internship { top: clamp(0px, 74%, calc(100% - 100px)); }
+  .shortcut-grid .desktop-shortcut {
+    grid-template-rows: 54px 48px;
+    padding-top: 1px;
+    padding-bottom: 1px;
+  }
+
+  .shortcut-grid .desktop-shortcut .shortcut-label {
+    height: 48px;
+    font-size: 10px;
+    -webkit-line-clamp: 4;
+  }
 
   .shortcut-icon {
-    width: 48px;
-    height: 48px;
+    width: 54px;
+    height: 54px;
   }
 
-  .shortcut-label,
-  .shortcut-bachelorarbeit .shortcut-label,
-  .shortcut-mercedes-internship .shortcut-label {
-    font-size: 10px;
+  .xmas-mode .desktop-shortcut::before {
+    width: 54px;
   }
 }
 
