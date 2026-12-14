@@ -97,7 +97,7 @@
           <aside class="project-sidebar">
             <span class="eyebrow">SELECTED WORK</span>
             <button
-              v-for="(project, projectIndex) in projects"
+              v-for="(project, projectIndex) in visibleProjects"
               :key="project.slug"
               type="button"
               class="project-nav-item"
@@ -113,7 +113,7 @@
               type="button"
               class="project-nav-item project-folder-nav-item"
               :class="{ selected: selectedProject.slug === comingSoonProject.slug }"
-              :style="{ '--stack-index': projects.length }"
+              :style="{ '--stack-index': visibleProjects.length }"
               @click="selectProject(comingSoonProject)"
             >
               <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -123,7 +123,7 @@
               <span>Coming soon</span>
               <span class="nav-arrow" aria-hidden="true">↗︎</span>
             </button>
-            <span class="sidebar-footnote">{{ projects.length }} PROJECTS / 1 FOLDER</span>
+            <span class="sidebar-footnote">{{ visibleProjects.length }} PROJECTS / 1 FOLDER</span>
           </aside>
           <div :key="selectedProject.slug" ref="projectDetailRef" class="project-detail" @scroll.passive="handleScroll">
             <div class="project-heading">
@@ -415,7 +415,21 @@
           <p>
             My thesis explores an in-car companion that interprets a driver’s emotional state from multiple signals and adapts its response. I’m prototyping the underlying logic and learning model in a custom tool and vehicle app.
           </p>
-          <button class="text-link bachelor-folder-link" type="button" @click="openComingSoonFolder">
+          <button class="text-link coming-soon-folder-link" type="button" @click="openComingSoonFolder">
+            Open coming soon folder <span aria-hidden="true">↗︎</span>
+          </button>
+        </div>
+
+        <div v-else-if="windowKey === 'mercedes-internship'" class="window-content bachelorarbeit-content mercedes-internship-content">
+          <span class="coming-soon-icon coming-soon-icon-large mercedes-internship-logo" aria-hidden="true">
+            <img src="/images/dock/mercedes.svg" alt="" />
+          </span>
+          <span class="eyebrow">MERCEDES-BENZ / INTERNSHIP</span>
+          <h2>Interfaces tailored to each driver.</h2>
+          <p>
+            Developed a generative AI framework to personalize interfaces for integration into the in-car operating system. I connected APIs and developed Python scripts and algorithms, while supporting coordination, documentation, testing, debugging, and version control.
+          </p>
+          <button class="text-link coming-soon-folder-link" type="button" @click="openComingSoonFolder">
             Open coming soon folder <span aria-hidden="true">↗︎</span>
           </button>
         </div>
@@ -556,7 +570,7 @@
 import { nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import profileImage from '~/assets/me-square.png'
 
-type WindowKey = 'about' | 'projects' | 'resume' | 'contact' | 'bachelorarbeit' | 'photos' | 'legal'
+type WindowKey = 'about' | 'projects' | 'resume' | 'contact' | 'bachelorarbeit' | 'mercedes-internship' | 'photos' | 'legal'
 
 interface ProjectSection {
   title: string
@@ -863,6 +877,8 @@ function formatPhotoDate(capturedAt: string) {
   return capturedAt ? photoDateFormatter.format(new Date(capturedAt)) : 'Date unavailable'
 }
 
+const visibleProjects = projects.filter((project) => project.slug !== 'seoul-experimentation-dump')
+
 const comingSoonProject: PortfolioProject = {
   title: 'Coming soon',
   slug: 'coming-soon',
@@ -921,8 +937,9 @@ const shortcuts = [
   { key: 'resume', label: 'Resume', image: '/images/dock/cv.svg', icon: true, action: 'resume' as const },
   { key: 'contact', label: 'Contact', image: '/images/dock/mail.svg', icon: true, action: 'contact' as const },
   { key: 'bachelorarbeit', label: 'Bachelorarbeit', image: '/images/dock/degree.svg', icon: true, action: 'bachelorarbeit' as const },
+  { key: 'mercedes-internship', label: 'AI-powered vehicle UI', image: '/images/dock/mercedes.svg', icon: true, action: 'mercedes-internship' as const },
   { key: 'photos', label: 'Photos', image: '/images/dock/photo.svg', icon: true, action: 'photos' as const },
-  ...projects.map((project) => ({
+  ...visibleProjects.map((project) => ({
     key: project.slug,
     label: project.title,
     image: project.image,
@@ -937,6 +954,7 @@ const windowTitles: Record<WindowKey, string> = {
   resume: 'Resume / Experience',
   contact: 'Contact / Say hello',
   bachelorarbeit: 'Bachelor’s thesis / Coming soon',
+  'mercedes-internship': 'AI-powered vehicle UI / Coming soon',
   photos: 'Photos / Travel',
   legal: 'Legal / impressum.txt',
 }
@@ -952,7 +970,7 @@ const xmasSnowflakes = Array.from({ length: 150 }, (_, index) => ({
 }))
 
 const openWindows = ref<WindowKey[]>([])
-const selectedProject = ref<PortfolioProject>(projects[0])
+const selectedProject = ref<PortfolioProject>(visibleProjects[0])
 const formattedTime = ref('')
 const activeImage = ref<{ src: string; alt: string } | null>(null)
 const maximizedWindows = ref<WindowKey[]>([])
@@ -1071,7 +1089,7 @@ function closeImage() {
 }
 
 function openProject(slug: string) {
-  const project = projects.find((item) => item.slug === slug)
+  const project = visibleProjects.find((item) => item.slug === slug)
   if (project) selectProject(project)
   openWindow('projects')
 }
@@ -1651,9 +1669,9 @@ onBeforeUnmount(() => {
 .shortcut-konradai { right: 2%; top: 2%; }
 .shortcut-aeb { left: 3%; top: 36%; }
 .shortcut-tms { right: 1%; bottom: 34%; }
-.shortcut-seoul-experimentation-dump { right: 9%; bottom: 10%; }
 .shortcut-contact { left: 32%; top: 43%; }
 .shortcut-bachelorarbeit { left: 43%; bottom: 12%; }
+.shortcut-mercedes-internship { right: 9%; bottom: 10%; }
 .shortcut-photos { right: 27%; bottom: 14%; }
 
 .shortcut-icon {
@@ -1771,7 +1789,8 @@ onBeforeUnmount(() => {
   width: min(58vw, 920px);
 }
 
-.window-bachelorarbeit {
+.window-bachelorarbeit,
+.window-mercedes-internship {
   top: 18%;
   left: 33%;
   width: min(43vw, 680px);
@@ -2746,7 +2765,13 @@ onBeforeUnmount(() => {
   line-height: 1.7;
 }
 
-.bachelor-folder-link {
+.mercedes-internship-logo img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.coming-soon-folder-link {
   margin-top: 20px;
 }
 
@@ -3210,7 +3235,7 @@ body:has(.portfolio-desktop) .custom-cursor {
   .shortcut-konradai { left: clamp(0px, 34%, calc(100% - var(--shortcut-width) - 4px)); top: 72%; }
   .shortcut-aeb { left: clamp(0px, 0%, calc(100% - var(--shortcut-width) - 4px)); top: 52%; }
   .shortcut-tms { left: clamp(0px, 0%, calc(100% - var(--shortcut-width) - 4px)); top: 78%; }
-  .shortcut-seoul-experimentation-dump { left: clamp(0px, 72%, calc(100% - var(--shortcut-width) - 4px)); top: 80%; }
+  .shortcut-mercedes-internship { left: clamp(0px, 72%, calc(100% - var(--shortcut-width) - 4px)); top: 80%; }
 
   .shortcut-icon {
     width: 56px;
@@ -3228,7 +3253,7 @@ body:has(.portfolio-desktop) .custom-cursor {
     font-size: 11px;
   }
 
-  .shortcut-seoul-experimentation-dump .shortcut-label {
+  .shortcut-mercedes-internship .shortcut-label {
     font-size: 11px;
   }
 
@@ -3242,6 +3267,7 @@ body:has(.portfolio-desktop) .custom-cursor {
   .window-resume,
   .window-contact,
   .window-bachelorarbeit,
+  .window-mercedes-internship,
   .window-photos {
     top: auto;
     bottom: 6px;
@@ -3636,7 +3662,7 @@ body:has(.portfolio-desktop) .custom-cursor {
   .shortcut-resume { top: 1%; }
   .shortcut-photos { top: 26%; }
   .shortcut-mavi { top: 52%; }
-  .shortcut-seoul-experimentation-dump { top: clamp(0px, 74%, calc(100% - 100px)); }
+  .shortcut-mercedes-internship { top: clamp(0px, 74%, calc(100% - 100px)); }
 
   .shortcut-icon {
     width: 48px;
@@ -3645,7 +3671,7 @@ body:has(.portfolio-desktop) .custom-cursor {
 
   .shortcut-label,
   .shortcut-bachelorarbeit .shortcut-label,
-  .shortcut-seoul-experimentation-dump .shortcut-label {
+  .shortcut-mercedes-internship .shortcut-label {
     font-size: 10px;
   }
 }
